@@ -100,6 +100,7 @@ async function logoutController(req, res) {
   await tokenBlackListModel.create({
     token: token,
   });
+  res.clearCookie("token");
   res.status(200).json({
     message: "Logged out successfully",
   });
@@ -109,5 +110,4 @@ module.exports = {
   userRegisterController,
   logoutController,
   userLoginController,
-  
 };
